@@ -222,7 +222,6 @@ namespace Lab5
             int[] negatives = null;
 
             // code here
-
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
             int count = 0;
@@ -231,30 +230,32 @@ namespace Lab5
             {
                 for (int j = 0; j < cols; j++)
                 {
-                    if (matrix[i, j] < 0)
-                        count++;
+                    if (matrix[i, j] < 0) count++;
                 }
             }
 
-            negatives = new int[count];
-            int idx = 0;
-
-            for (int i = 0; i < rows; i++)
+            if (count > 0)
             {
-                for (int j = 0; j < cols; j++)
+                negatives = new int[count];
+                int idx = 0;
+
+                for (int i = 0; i < rows; i++)
                 {
-                    if (matrix[i, j] < 0)
+                    for (int j = 0; j < cols; j++)
                     {
-                        negatives[idx] = matrix[i, j];
-                        idx++;
+                        if (matrix[i, j] < 0)
+                        {
+                            negatives[idx] = matrix[i, j];
+                            idx++;
+                        }
                     }
                 }
             }
-
             // end
 
             return negatives;
         }
+
 
         public void Task8(int[,] matrix)
         {
